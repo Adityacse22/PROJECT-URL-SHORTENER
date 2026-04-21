@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign in | LinkNest</title>
+    <link rel="stylesheet" href="../public/css/styles.css" />
+    <script type="module" src="../public/js/auth-page.js" defer></script>
+  </head>
+  <body data-page="auth">
+    <main class="auth-layout">
+      <section class="auth-media" aria-label="Link workspace">
+        <img
+          src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80"
+          alt="Laptop on a desk with a clean workspace"
+        />
+        <div class="media-copy">
+          <p class="eyebrow">Short links, clean records</p>
+          <h1>Turn long URLs into links people can actually use.</h1>
+          <p>
+            Keep every saved link close, copy-ready, and easy to remove when it
+            has done its job.
+          </p>
+        </div>
+      </section>
+
+      <section class="auth-panel" aria-labelledby="auth-title">
+        <a class="brand" href="./auth.html" aria-label="LinkNest home">
+          <span class="brand-mark" aria-hidden="true">LN</span>
+          <span>LinkNest</span>
+        </a>
+
+        <div class="auth-heading">
+          <p class="eyebrow">Account</p>
+          <h2 id="auth-title">Welcome back</h2>
+          <p id="auth-subtitle">Sign in to manage your shortened links.</p>
+        </div>
+
+        <div class="tab-list" role="tablist" aria-label="Authentication mode">
+          <button
+            class="tab-button is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="login-form"
+            id="login-tab"
+            data-auth-tab="login"
+          >
+            Login
+          </button>
+          <button
+            class="tab-button"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="signup-form"
+            id="signup-tab"
+            data-auth-tab="signup"
+          >
+            Signup
+          </button>
+        </div>
+
+        <p id="auth-message" class="form-message" role="status" aria-live="polite"></p>
+
+        <form id="login-form" class="stacked-form" novalidate data-auth-form="login">
+          <div class="field">
+            <label for="login-email">Email address</label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              minlength="3"
+              required
+            />
+          </div>
+
+          <button class="button button-primary" type="submit" data-submit-button>
+            Sign in
+          </button>
+        </form>
+
+        <form
+          id="signup-form"
+          class="stacked-form"
+          novalidate
+          hidden
+          data-auth-form="signup"
+        >
+          <div class="field-grid">
+            <div class="field">
+              <label for="signup-firstname">First name</label>
+              <input
+                id="signup-firstname"
+                name="firstname"
+                type="text"
+                autocomplete="given-name"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="signup-lastname">Last name</label>
+              <input
+                id="signup-lastname"
+                name="lastname"
+                type="text"
+                autocomplete="family-name"
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="signup-email">Email address</label>
+            <input
+              id="signup-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="signup-password">Password</label>
+            <input
+              id="signup-password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              minlength="3"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="signup-confirm-password">Confirm password</label>
+            <input
+              id="signup-confirm-password"
+              name="confirmPassword"
+              type="password"
+              autocomplete="new-password"
+              minlength="3"
+              required
+            />
+          </div>
+
+          <button class="button button-primary" type="submit" data-submit-button>
+            Create account
+          </button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

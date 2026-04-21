@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | LinkNest</title>
+    <link rel="stylesheet" href="../public/css/styles.css" />
+    <script type="module" src="../public/js/dashboard.js" defer></script>
+  </head>
+  <body data-page="dashboard">
+    <header class="app-header">
+      <a class="brand" href="./dashboard.html" aria-label="LinkNest dashboard">
+        <span class="brand-mark" aria-hidden="true">LN</span>
+        <span>LinkNest</span>
+      </a>
+
+      <nav class="header-actions" aria-label="Account actions">
+        <span class="session-label">Signed in</span>
+        <button id="logout-button" class="button button-secondary" type="button">
+          Logout
+        </button>
+      </nav>
+    </header>
+
+    <main class="app-shell">
+      <section class="dashboard-intro" aria-labelledby="dashboard-title">
+        <div>
+          <p class="eyebrow">Dashboard</p>
+          <h1 id="dashboard-title">Shorten, copy, and clear links.</h1>
+          <p>
+            Create short URLs with optional custom codes, then keep your list
+            tidy from one place.
+          </p>
+        </div>
+      </section>
+
+      <section class="surface" aria-labelledby="shorten-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">New link</p>
+            <h2 id="shorten-title">Create a short URL</h2>
+          </div>
+        </div>
+
+        <form id="shorten-form" class="shorten-form" novalidate>
+          <div class="field">
+            <label for="url-input">Original URL</label>
+            <input
+              id="url-input"
+              name="url"
+              type="url"
+              inputmode="url"
+              autocomplete="url"
+              placeholder="https://example.com/long-page"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="code-input">Custom code <span>(optional)</span></label>
+            <input
+              id="code-input"
+              name="code"
+              type="text"
+              autocomplete="off"
+              placeholder="my-link"
+            />
+          </div>
+
+          <button id="shorten-button" class="button button-primary" type="submit">
+            Shorten URL
+          </button>
+        </form>
+
+        <p id="shorten-message" class="form-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="surface" aria-labelledby="saved-links-title">
+        <div class="section-heading with-action">
+          <div>
+            <p class="eyebrow">Library</p>
+            <h2 id="saved-links-title">Saved links</h2>
+          </div>
+          <button id="refresh-button" class="button button-secondary" type="button">
+            Refresh
+          </button>
+        </div>
+
+        <div id="urls-loading" class="state-row" hidden>Loading saved links...</div>
+        <div id="urls-error" class="state-row state-error" role="alert" hidden></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <h3>No links yet</h3>
+          <p>Your shortened URLs will appear here after you create one.</p>
+        </div>
+
+        <div id="urls-table-wrap" class="table-wrap" hidden>
+          <table>
+            <caption>
+              Your shortened URL records
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Original URL</th>
+                <th scope="col">Short URL</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="urls-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
